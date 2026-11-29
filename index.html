@@ -56,7 +56,7 @@
   <p class="lead">Amateur radio software.</p>
 
   <section class="card">
-    <h2>nodespot <span class="tag">v1.0.0</span></h2>
+    <h2>nodespot <span class="tag" id="nodespot-version">v1.0.7</span></h2>
     <p>An all-in-one multi-mode radio node for Raspberry Pi and mini PCs. No Asterisk needed.</p>
     <ul>
       <li>AllStarLink, EchoLink, DMR (BrandMeister, TGIF), YSF, P25, NXDN and M17 from one web page</li>
@@ -88,5 +88,17 @@
   </section>
 </main>
 <footer>W1JAR</footer>
+<script>
+// Show the latest promoted nodespot release, published by its release workflow
+// at /nodespot/latest.json. The hard-coded tag above stays if this fails.
+fetch('/nodespot/latest.json', { cache: 'no-cache' })
+  .then(r => r.ok ? r.json() : null)
+  .then(j => {
+    if (j && /^\d+\.\d+\.\d+$/.test(j.version)) {
+      document.getElementById('nodespot-version').textContent = 'v' + j.version;
+    }
+  })
+  .catch(() => {});
+</script>
 </body>
 </html>
