@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>W1JAR</title>
-<meta name="description" content="nodespot, an all-in-one multi-mode radio node for Raspberry Pi and mini PCs, ambe-server, which puts an AMBE-3000 vocoder stick on the network, and ASLCP, a web control panel for AllStarLink 3 nodes.">
+<meta name="description" content="nodespot, an all-in-one multi-mode radio node for Raspberry Pi and mini PCs, ambe-server, which puts AMBE vocoders on the network, and ASLCP, a web control panel for AllStarLink 3 nodes.">
 <style>
   :root {
     --bg: #f6f7f9; --card: #ffffff; --text: #16191d; --muted: #5b6470;
@@ -81,18 +81,18 @@
 
   <section class="card">
     <h2>ambe-server <span class="tag" id="ambe-server-version">Beta</span></h2>
-    <p>Puts an AMBE-3000 vocoder stick (ThumbDV, DV3000U) on the network, for nodespot and other programs that use an AMBEserver.</p>
+    <p>Puts AMBE-3000 vocoder sticks (ThumbDV, DV3000U) or a software vocoder on the network, for nodespot and other programs that use an AMBEserver.</p>
     <ul>
       <li>For Debian 12 and 13 and Raspberry Pi OS, on every Raspberry Pi and on PCs</li>
-      <li>Picks up again when the stick is unplugged and plugged back in</li>
+      <li>Control panel in the web browser, with settings and live status</li>
+      <li>Software vocoder for DMR, YSF and NXDN, for when there is no stick</li>
+      <li>Several sticks and software vocoders at once</li>
       <li>Signed apt repository with one-line install</li>
     </ul>
     <h3>Install</h3>
-    <p>Run this on the computer the stick is plugged into:</p>
+    <p>Run this on the computer that is to be the server:</p>
     <pre tabindex="0"><code>curl -fsSL https://w1jar.github.io/ambe-server/install.sh | sudo sh</code></pre>
-    <p>If the stick is not at <code>/dev/ttyUSB0</code>, set <code>DEVICE</code> in <code>/etc/default/ambe-server</code> and restart the service:</p>
-    <pre tabindex="0"><code>sudo systemctl restart ambe-server</code></pre>
-    <p>Then enter this computer's address and port <code>2460</code> in the program that needs the vocoder. There is no password, so keep the port inside your own network.</p>
+    <p>Then enter this computer's address and port <code>2460</code> in the program that needs the vocoder. The control panel is at the same address and port in a browser. There is no password, so keep it inside your own network.</p>
     <div class="actions">
       <a class="btn primary" href="/ambe-server/">All install options</a>
       <a class="btn" href="https://github.com/w1jar/ambe-server">GitHub</a>
