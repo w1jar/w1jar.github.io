@@ -115,6 +115,16 @@ td b { color: var(--fg); font: 600 1em ui-monospace, SFMono-Regular, Menlo, Cons
 .points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 48px; margin: 64px 0 0; }
 .points dd { margin-top: 4px; }
 
+.levels table { font-variant-numeric: tabular-nums; }
+.levels th:first-child { width: 17%; }
+.levels tbody th { font: 600 1em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.lv { display: flex; align-items: center; gap: 14px; }
+.lv i { position: relative; flex: 1; height: 14px; }
+.lv i::after { content: ""; position: absolute; left: 48.9%; top: -14px; bottom: -14px; border-left: 2px dashed var(--fg); opacity: .55; }
+.lv b { display: block; height: 100%; border-radius: 0 4px 4px 0; background: var(--muted); }
+.lv.out b { background: var(--accent); }
+.lv > span { width: 2.4em; text-align: right; color: var(--fg); }
+
 .wide { width: min(1440px, 100% - 40px); margin-inline: auto; }
 .pill { background: var(--beta-bg); color: var(--beta-fg); font-weight: 700; font-size: .875rem; line-height: 1; padding: 6px 12px; border-radius: 999px; }
 .shot .pill { position: absolute; top: clamp(8px, 1.5vw, 22px); left: 50%; transform: translateX(-50%); z-index: 1; box-shadow: 0 2px 10px #0006; }
@@ -150,6 +160,8 @@ footer span { margin-right: auto; }
   .points { gap: 24px; margin-top: 44px; }
   .spec > div { grid-template-columns: minmax(0, 1fr); }
   th, td { padding: 11px 10px; font-size: 15px; }
+  .levels th:first-child { width: 25%; }
+  .lv { gap: 6px; }
   #map .pill { top: 62px; left: 14px; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -165,6 +177,7 @@ nav a { white-space: nowrap; }
     </a>
     <nav aria-label="Sections">
       <a href="#radios">Radios</a>
+      <a href="#levels">Audio</a>
       <a href="#modes">Modes</a>
       <a href="#map">Map</a>
       <a href="#dual-slot">Dual Slot</a>
@@ -218,6 +231,33 @@ nav a { white-space: nowrap; }
           <tr><th scope="row">Analog FM</th><td>DTMF <b>*1997#</b></td><td>DTMF <b>*9004#</b></td></tr>
         </tbody>
       </table>
+    </div>
+  </section>
+
+  <section id="levels">
+    <div class="wrap">
+      <div class="top">
+        <h2>Every station at the same level</h2>
+        <p class="lead">One station blasts you, and the next one you can hardly hear. nodespot levels the calls from the network before they reach your radio. It is on by default and uses the software AMBE vocoder.</p>
+      </div>
+      <div class="levels">
+        <table>
+          <thead><tr><th scope="col">Station</th><th scope="col">As it comes in</th><th scope="col">On your radio</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">N1CALL</th><td><span class="lv in"><i><b style="width:88.9%"></b></i><span>&minus;20</span></span></td><td><span class="lv out"><i><b style="width:48.9%"></b></i><span>&minus;38</span></span></td></tr>
+            <tr><th scope="row">W4CALL</th><td><span class="lv in"><i><b style="width:35.6%"></b></i><span>&minus;44</span></span></td><td><span class="lv out"><i><b style="width:48.9%"></b></i><span>&minus;38</span></span></td></tr>
+            <tr><th scope="row">G4CALL</th><td><span class="lv in"><i><b style="width:64.4%"></b></i><span>&minus;31</span></span></td><td><span class="lv out"><i><b style="width:48.9%"></b></i><span>&minus;38</span></span></td></tr>
+            <tr><th scope="row">W0CALL</th><td><span class="lv in"><i><b style="width:77.8%"></b></i><span>&minus;25</span></span></td><td><span class="lv out"><i><b style="width:48.9%"></b></i><span>&minus;38</span></span></td></tr>
+            <tr><th scope="row">DL1CALL</th><td><span class="lv in"><i><b style="width:40.0%"></b></i><span>&minus;42</span></span></td><td><span class="lv out"><i><b style="width:48.9%"></b></i><span>&minus;38</span></span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Example. Speech level in dBov; the line is the target, which you can set.</p>
+      <dl class="points">
+        <div><dt>Loud and quiet</dt><dd>With a digital radio, a loud station is cut by up to 24 dB and a quiet one raised by up to 6 dB. A sudden loud word is cut at once.</dd></div>
+        <div><dt>It remembers stations</dt><dd>The next time a station calls, it starts at the right level from the first word.</dd></div>
+        <div><dt>The same in every mode</dt><dd>DMR, YSF, NXDN, P25, M17, AllStarLink and EchoLink come out alike. Switch modes and leave your volume knob alone.</dd></div>
+      </dl>
     </div>
   </section>
 
@@ -275,12 +315,12 @@ nav a { white-space: nowrap; }
         </div>
       </div>
       <dl class="points">
-        <div><dt>BrandMeister statics</dt><dd>With your API key, change static talkgroups from the dashboard. Set an ESSID to run more than one hotspot.</dd></div>
-        <div><dt>Call leveling</dt><dd>Loud and quiet stations are evened out before they reach your radio. A guided test sets how loud, by ear.</dd></div>
+        <div><dt>DMR statics</dt><dd>Make talkgroups static or dynamic from the dashboard on BrandMeister, TGIF and DMR+. BrandMeister needs your API key, TGIF an API token. Set an ESSID to run more than one hotspot.</dd></div>
+        <div><dt>BER and loss</dt><dd>The dashboard shows both for every call from your DMR radio, live and in Last heard.</dd></div>
         <div><dt>SA818 programming</dt><dd>Frequency, CTCSS or DCS, squelch and filters are set on the web page and written to the module.</dd></div>
         <div><dt>Listen and PTT in the browser</dt><dd>Monitor any mode from a computer or phone, and talk to the network from there.</dd></div>
         <div><dt>Nets and logging</dt><dd>Schedules link a node or talkgroup for a net and drop it afterwards. Log QSOs from the tile, with ADIF import and export.</dd></div>
-        <div><dt>OLED and Nextion</dt><dd>SSD1306 and SH1106, or a Nextion with the G4KLX and ON7LDS layouts, also on the hat's own header.</dd></div>
+        <div><dt>OLED and Nextion</dt><dd>SSD1306 and SH1106, or a Nextion with the G4KLX, ON7LDS or N5NZZ layouts. The Nextion can also plug into the MMDVM hat's own header.</dd></div>
       </dl>
     </div>
   </section>
