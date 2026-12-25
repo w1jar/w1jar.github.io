@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>nodespot: AllStar node and multi-mode hotspot in one</title>
-<meta name="description" content="nodespot runs AllStarLink, EchoLink, DMR, YSF, P25, NXDN and M17 on one Raspberry Pi with an MMDVM hat or a SHARI. No Asterisk, no MMDVMHost.">
+<title>nodespot: multi-mode hotspot</title>
+<meta name="description" content="A multi-mode hotspot for the Raspberry Pi: DMR, YSF, P25, NXDN, M17, AllStarLink and EchoLink from one dashboard, on the hat or SHARI you already have.">
 <meta name="theme-color" content="#090d13">
 <meta property="og:type" content="website">
-<meta property="og:title" content="nodespot: AllStar node and multi-mode hotspot in one">
-<meta property="og:description" content="AllStarLink, EchoLink, DMR, YSF, P25, NXDN and M17 on one Raspberry Pi with an MMDVM hat or a SHARI. No Asterisk, no MMDVMHost.">
+<meta property="og:title" content="nodespot: multi-mode hotspot">
+<meta property="og:description" content="DMR, YSF, P25, NXDN, M17, AllStarLink and EchoLink from one dashboard, on the hat or SHARI you already have.">
 <meta property="og:url" content="https://w1jar.github.io/">
 <meta property="og:image" content="https://w1jar.github.io/img/social.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -169,17 +169,17 @@ footer span { margin-right: auto; }
   <div class="hero">
     <svg class="waves" viewBox="0 0 1500 760" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="750" cy="470" r="250"/><circle cx="750" cy="470" r="360"/><circle cx="750" cy="470" r="480"/><circle cx="750" cy="470" r="610"/><circle cx="750" cy="470" r="745"/></svg>
     <div class="wrap">
-      <h1>AllStar node and <span class="nb">multi-mode</span> hotspot in one</h1>
-      <p class="lead">AllStarLink, EchoLink, DMR, YSF, P25, NXDN and M17 on one Raspberry Pi, with an MMDVM hat or a SHARI. nodespot has its own node software and its own MMDVM driver: no Asterisk, no MMDVMHost, no DMRGateway.</p>
+      <h1><span class="nb">Multi-mode</span> hotspot</h1>
+      <p class="lead">DMR, YSF, P25, NXDN, M17, AllStarLink and EchoLink from one dashboard. It runs on the hat or SHARI you already have, and it is a complete system: there is nothing else to install alongside it.</p>
       <div class="actions">
         <a class="btn primary" href="#install">Install</a>
         <a class="btn" href="https://github.com/w1jar/nodespot/blob/main/docs/MANUAL.md">Manual</a>
       </div>
       <div class="shot">
-        <picture class="for-dark"><source media="(max-width: 680px)" srcset="img/dashboard-phone-dark.webp" width="780" height="1400"><img src="img/dashboard-dark.webp" width="2560" height="1440" alt="The nodespot Dashboard on a simplex hat: a call on BrandMeister TG 93, with ASL and YSF linked in the background"></picture>
-        <picture class="for-light"><source media="(max-width: 680px)" srcset="img/dashboard-phone-light.webp" width="780" height="1400"><img src="img/dashboard-light.webp" width="2560" height="1440" loading="lazy" alt="The nodespot Dashboard on a simplex hat: a call on BrandMeister TG 93, with ASL and YSF linked in the background"></picture>
+        <picture class="for-dark"><source media="(max-width: 680px)" srcset="img/dashboard-phone-dark.webp" width="780" height="1400"><img src="img/dashboard-dark.webp" width="2560" height="1440" alt="The nodespot Dashboard on a simplex hat: a call on BrandMeister TG 93, with YSF and ASL linked in the background"></picture>
+        <picture class="for-light"><source media="(max-width: 680px)" srcset="img/dashboard-phone-light.webp" width="780" height="1400"><img src="img/dashboard-light.webp" width="2560" height="1440" loading="lazy" alt="The nodespot Dashboard on a simplex hat: a call on BrandMeister TG 93, with YSF and ASL linked in the background"></picture>
       </div>
-      <p class="note">A simplex hat on BrandMeister. The green dots are ASL and YSF, still linked in the background.</p>
+      <p class="note">A simplex hat on BrandMeister. The green dots are YSF and ASL, still linked in the background.</p>
     </div>
   </div>
 
@@ -190,10 +190,10 @@ footer span { margin-right: auto; }
         <p class="lead">A mode you switch away from stays logged in and linked. Its dot pulses red when someone talks there, and one tap puts it on your radio. Networks are never bridged to each other.</p>
       </div>
       <dl class="spec">
-        <div><dt>AllStarLink</dt><dd>Registers your node number, reports to stats.allstarlink.org and can accept incoming links.</dd></div>
-        <div><dt>EchoLink</dt><dd>Logs in as your -L or -R node, with directory search.</dd></div>
         <div><dt>DMR</dt><dd>BrandMeister, TGIF, DMR+, FreeSTAR, IPSC3, Beacon and other Homebrew masters.</dd></div>
         <div><dt>YSF, P25, NXDN, M17</dt><dd>Reflectors and talkgroups from the host lists, searchable by name or number.</dd></div>
+        <div><dt>AllStarLink</dt><dd>Registers your node number, reports to stats.allstarlink.org and can accept incoming links.</dd></div>
+        <div><dt>EchoLink</dt><dd>Logs in as your -L or -R node, with directory search.</dd></div>
         <div data-since="1.8.0"><dt>D-Star <span class="pill inline">Beta</span></dt><dd>Experimental. Listen to REF, XRF, XLX and DCS reflectors in the browser or on an analog radio. Talking is from the browser and needs an AMBE-3000. No hat mode yet.</dd></div>
         <div data-from="1.8.0" hidden><dt>D-Star</dt><dd>Experimental. Listen to REF, XRF, XLX and DCS reflectors in the browser or on an analog radio. Talking is from the browser and needs an AMBE-3000. No hat mode yet.</dd></div>
       </dl>
@@ -205,15 +205,16 @@ footer span { margin-right: auto; }
       <div>
         <h2>Work it from the HT</h2>
         <p class="lead">Switch modes and link nodes or reflectors without opening the web page. A DMR radio dials with private and group calls. An analog radio sends the same numbers by DTMF.</p>
-        <p class="muted">From DMR to ASL, EchoLink, P25 and M17, the Pi transcodes with a software AMBE vocoder, so you don't need a DV stick. YSF and NXDN use the same voice frames as DMR and are not transcoded.</p>
+        <p class="muted">From DMR to P25, M17, ASL and EchoLink, the Pi transcodes with a software AMBE vocoder, so you don't need a DV stick. YSF and NXDN use the same voice frames as DMR and are not transcoded.</p>
       </div>
       <table>
         <thead><tr><th scope="col">To</th><th scope="col">DMR</th><th scope="col">DTMF</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Switch to ASL</th><td>Private call <b>9008</b></td><td><b>*9008#</b></td></tr>
-          <tr><th scope="row">Link node 1997</th><td>Group call <b>1997</b></td><td><b>*1997#</b></td></tr>
+          <tr><th scope="row">Tune TG 91</th><td>Group call <b>91</b></td><td><b>*91#</b></td></tr>
           <tr><th scope="row">Switch to YSF</th><td>Private call <b>9004</b></td><td><b>*9004#</b></td></tr>
           <tr><th scope="row">Link reflector 12345</th><td>Group call <b>12345</b></td><td><b>*12345#</b></td></tr>
+          <tr><th scope="row">Switch to ASL</th><td>Private call <b>9008</b></td><td><b>*9008#</b></td></tr>
+          <tr><th scope="row">Link node 1997</th><td>Group call <b>1997</b></td><td><b>*1997#</b></td></tr>
           <tr><th scope="row">Talk on what is linked</th><td>Group call <b>7</b></td><td>Just key up</td></tr>
           <tr><th scope="row">Unlink</th><td>Private call <b>4000</b></td><td><b>*4000#</b></td></tr>
         </tbody>
@@ -234,9 +235,9 @@ footer span { margin-right: auto; }
         </div>
       </div>
       <dl class="points">
-        <div><dt>SA818 programming</dt><dd>Frequency, CTCSS or DCS, squelch and filters are set on the web page and written to the module.</dd></div>
-        <div><dt>Audio levels</dt><dd>Auto-set finds the receive level of your SHARI while you talk. Loud and quiet stations are evened out before they reach the radio.</dd></div>
         <div><dt>BrandMeister statics</dt><dd>With your API key, change static talkgroups from the dashboard. Set an ESSID to run more than one hotspot.</dd></div>
+        <div><dt>Audio levels</dt><dd>Auto-set finds the receive level of your SHARI while you talk. Loud and quiet stations are evened out before they reach the radio.</dd></div>
+        <div><dt>SA818 programming</dt><dd>Frequency, CTCSS or DCS, squelch and filters are set on the web page and written to the module.</dd></div>
         <div><dt>Listen and PTT in the browser</dt><dd>Monitor any mode from a computer or phone, and talk to the network from there.</dd></div>
         <div><dt>Nets and logging</dt><dd>Schedules link a node or talkgroup for a net and drop it afterwards. Log QSOs from the tile, with ADIF import and export.</dd></div>
         <div><dt>OLED and Nextion</dt><dd>SSD1306 and SH1106, or a Nextion with the G4KLX and ON7LDS layouts, also on the hat's own header.</dd></div>
