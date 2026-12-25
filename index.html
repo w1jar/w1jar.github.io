@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>nodespot: multi-mode hotspot</title>
-<meta name="description" content="A multi-mode hotspot for the Raspberry Pi: DMR, YSF, P25, NXDN, M17, AllStarLink and EchoLink from one dashboard, on the hat or SHARI you already have.">
+<meta name="description" content="A multi-mode hotspot for the Raspberry Pi: DMR, YSF, P25, NXDN, M17, AllStarLink and EchoLink from one dashboard. Works on the MMDVM hotspot you already have, or with an analog FM or USB radio.">
 <meta name="theme-color" content="#090d13">
 <meta property="og:type" content="website">
 <meta property="og:title" content="nodespot: multi-mode hotspot">
-<meta property="og:description" content="DMR, YSF, P25, NXDN, M17, AllStarLink and EchoLink from one dashboard, on the hat or SHARI you already have.">
+<meta property="og:description" content="DMR, YSF, P25, NXDN, M17, AllStarLink and EchoLink from one dashboard. Works on the MMDVM hotspot you already have, or with an analog FM or USB radio.">
 <meta property="og:url" content="https://w1jar.github.io/">
 <meta property="og:image" content="https://w1jar.github.io/img/social.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -170,16 +170,16 @@ footer span { margin-right: auto; }
     <svg class="waves" viewBox="0 0 1500 760" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="750" cy="470" r="250"/><circle cx="750" cy="470" r="360"/><circle cx="750" cy="470" r="480"/><circle cx="750" cy="470" r="610"/><circle cx="750" cy="470" r="745"/></svg>
     <div class="wrap">
       <h1><span class="nb">Multi-mode</span> hotspot</h1>
-      <p class="lead">DMR, YSF, P25, NXDN, M17, AllStarLink and EchoLink from one dashboard. It runs on the hat or SHARI you already have, and it is a complete system: there is nothing else to install alongside it.</p>
+      <p class="lead">DMR, YSF, P25, NXDN, M17, AllStarLink and EchoLink from one dashboard. It works on the Raspberry Pi MMDVM hotspot you already have, or on a Pi with an analog FM or USB radio. It is a complete system: there is nothing else to install alongside it.</p>
       <div class="actions">
         <a class="btn primary" href="#install">Install</a>
         <a class="btn" href="https://github.com/w1jar/nodespot/blob/main/docs/MANUAL.md">Manual</a>
       </div>
       <div class="shot">
-        <picture class="for-dark"><source media="(max-width: 680px)" srcset="img/dashboard-phone-dark.webp" width="780" height="1400"><img src="img/dashboard-dark.webp" width="2560" height="1440" alt="The nodespot Dashboard on a simplex hat: a call on BrandMeister TG 93, with YSF and ASL linked in the background"></picture>
-        <picture class="for-light"><source media="(max-width: 680px)" srcset="img/dashboard-phone-light.webp" width="780" height="1400"><img src="img/dashboard-light.webp" width="2560" height="1440" loading="lazy" alt="The nodespot Dashboard on a simplex hat: a call on BrandMeister TG 93, with YSF and ASL linked in the background"></picture>
+        <picture class="for-dark"><source media="(max-width: 680px)" srcset="img/dashboard-phone-dark.webp" width="780" height="1400"><img src="img/dashboard-dark.webp" width="2560" height="1440" alt="The nodespot Dashboard on a simplex MMDVM hotspot: a call on BrandMeister TG 93, with YSF and ASL linked in the background"></picture>
+        <picture class="for-light"><source media="(max-width: 680px)" srcset="img/dashboard-phone-light.webp" width="780" height="1400"><img src="img/dashboard-light.webp" width="2560" height="1440" loading="lazy" alt="The nodespot Dashboard on a simplex MMDVM hotspot: a call on BrandMeister TG 93, with YSF and ASL linked in the background"></picture>
       </div>
-      <p class="note">A simplex hat on BrandMeister. The green dots are YSF and ASL, still linked in the background.</p>
+      <p class="note">A simplex MMDVM hotspot on BrandMeister. The green dots are YSF and ASL, still linked in the background.</p>
     </div>
   </div>
 
@@ -194,8 +194,8 @@ footer span { margin-right: auto; }
         <div><dt>YSF, P25, NXDN, M17</dt><dd>Reflectors and talkgroups from the host lists, searchable by name or number.</dd></div>
         <div><dt>AllStarLink</dt><dd>Registers your node number, reports to stats.allstarlink.org and can accept incoming links.</dd></div>
         <div><dt>EchoLink</dt><dd>Logs in as your -L or -R node, with directory search.</dd></div>
-        <div data-since="1.8.0"><dt>D-Star <span class="pill inline">Beta</span></dt><dd>Experimental. Listen to REF, XRF, XLX and DCS reflectors in the browser or on an analog radio. Talking is from the browser and needs an AMBE-3000. No hat mode yet.</dd></div>
-        <div data-from="1.8.0" hidden><dt>D-Star</dt><dd>Experimental. Listen to REF, XRF, XLX and DCS reflectors in the browser or on an analog radio. Talking is from the browser and needs an AMBE-3000. No hat mode yet.</dd></div>
+        <div data-since="1.8.0"><dt>D-Star <span class="pill inline">Beta</span></dt><dd>Experimental. Listen to REF, XRF, XLX and DCS reflectors in the browser or on an analog radio. Talking is from the browser and needs an AMBE-3000. Not on an MMDVM hotspot yet.</dd></div>
+        <div data-from="1.8.0" hidden><dt>D-Star</dt><dd>Experimental. Listen to REF, XRF, XLX and DCS reflectors in the browser or on an analog radio. Talking is from the browser and needs an AMBE-3000. Not on an MMDVM hotspot yet.</dd></div>
       </dl>
     </div>
   </section>
@@ -236,7 +236,7 @@ footer span { margin-right: auto; }
       </div>
       <dl class="points">
         <div><dt>BrandMeister statics</dt><dd>With your API key, change static talkgroups from the dashboard. Set an ESSID to run more than one hotspot.</dd></div>
-        <div><dt>Audio levels</dt><dd>Auto-set finds the receive level of your SHARI while you talk. Loud and quiet stations are evened out before they reach the radio.</dd></div>
+        <div><dt>Audio levels</dt><dd>Auto-set finds the receive level of your analog radio while you talk. Loud and quiet stations are evened out before they reach the radio.</dd></div>
         <div><dt>SA818 programming</dt><dd>Frequency, CTCSS or DCS, squelch and filters are set on the web page and written to the module.</dd></div>
         <div><dt>Listen and PTT in the browser</dt><dd>Monitor any mode from a computer or phone, and talk to the network from there.</dd></div>
         <div><dt>Nets and logging</dt><dd>Schedules link a node or talkgroup for a net and drop it afterwards. Log QSOs from the tile, with ADIF import and export.</dd></div>
@@ -263,7 +263,7 @@ footer span { margin-right: auto; }
   <section id="dual-slot">
     <div class="wrap">
       <div class="top">
-        <h2>Got a duplex hat? Split the timeslots</h2>
+        <h2>Got a duplex hotspot? Split the timeslots</h2>
         <p class="lead">In Duplex, TS1 and TS2 each hold their own talkgroup. In Split, each timeslot runs its own mode: here YSF on TS1 and BrandMeister on TS2, both on the air at once.</p>
       </div>
       <div class="shot">
@@ -277,9 +277,9 @@ footer span { margin-right: auto; }
     <div class="wrap">
       <h2>Hardware</h2>
       <dl class="spec">
-        <div><dt>MMDVM_HS hats</dt><dd>Simplex and duplex, for DMR.<span data-since="1.8.0"> <span class="pill inline">Beta</span>YSF, P25 and NXDN radios.</span><span data-from="1.8.0" hidden> Also for YSF, P25 and NXDN radios.</span></dd></div>
-        <div><dt>SHARI</dt><dd>USB, PiXX (Pi3U, Pi3V, Pi4U, Pi4V), PiHat and PiHat Neo.</dd></div>
-        <div><dt>Other SA818 boards</dt><dd>Any with a CM108-type sound chip.</dd></div>
+        <div><dt>MMDVM hotspot</dt><dd>A Raspberry Pi with an MMDVM_HS hat, simplex or duplex. If yours runs Pi-Star or WPSD, this is most likely what you have. For DMR radios.<span data-since="1.8.0"> <span class="pill inline">Beta</span>YSF, P25 and NXDN radios.</span><span data-from="1.8.0" hidden> Also for YSF, P25 and NXDN radios.</span></dd></div>
+        <div><dt>SHARI</dt><dd>Analog FM boards for the Pi: USB, PiXX (Pi3U, Pi3V, Pi4U, Pi4V), PiHat and PiHat Neo.</dd></div>
+        <div><dt>Other SA818 boards</dt><dd>Analog FM, any with a CM108-type sound chip.</dd></div>
         <div><dt>Your own radio</dt><dd>Through a URI-type CM108 or CM119 interface.</dd></div>
         <div><dt>No radio</dt><dd>A network-only node that you use from the browser.</dd></div>
         <div><dt>Computer</dt><dd>Pi Zero 2 W or newer, or an amd64 PC, with a 64-bit OS. The original Pi Zero W works as a hotspot, without the vocoder or analog radio audio.</dd></div>
