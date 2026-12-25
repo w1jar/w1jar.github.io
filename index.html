@@ -111,7 +111,7 @@ td b { color: var(--fg); font: 600 1em ui-monospace, SFMono-Regular, Menlo, Cons
 .calib { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px clamp(28px, 4vw, 48px); margin-top: 36px; }
 .calib > div { display: grid; grid-template-rows: subgrid; grid-row: span 3; gap: 0; align-items: start; }
 .calib h3 { font-size: 1.25rem; }
-.calib p { margin: 8px 0 24px; color: var(--muted); }
+.calib p { margin: 8px 0 24px; color: var(--muted); text-wrap: pretty; }
 .points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 48px; margin: 64px 0 0; }
 .points dd { margin-top: 4px; }
 
@@ -291,6 +291,46 @@ nav a { white-space: nowrap; }
     </div>
   </section>
 
+  <section id="tools">
+    <div class="wrap">
+      <h2>Statics, nets, logging and PTT from the dashboard</h2>
+      <div class="calib">
+        <div>
+          <h3>Statics</h3>
+          <p>Support for proprietary API access from BrandMeister, TGIF, IPSC3 and more.</p>
+          <div class="shot">
+            <picture class="for-dark"><img src="img/statics-dark.webp" width="1240" height="668" loading="lazy" alt="The BrandMeister talkgroup list: 91 and 3100 are static, 93 is connected"></picture>
+            <picture class="for-light"><img src="img/statics-light.webp" width="1240" height="668" loading="lazy" alt="The BrandMeister talkgroup list: 91 and 3100 are static, 93 is connected"></picture>
+          </div>
+        </div>
+        <div>
+          <h3>Scheduled nets</h3>
+          <p>Links the net when it starts and drops it when it ends. Weekly or one time, in any mode.</p>
+          <div class="shot">
+            <picture class="for-dark"><img src="img/sched-dark.webp" width="1240" height="668" loading="lazy" alt="Three schedules: a weekday EchoLink check-in, a Tuesday net on ASL and a Wednesday net on YSF"></picture>
+            <picture class="for-light"><img src="img/sched-light.webp" width="1240" height="668" loading="lazy" alt="Three schedules: a weekday EchoLink check-in, a Tuesday net on ASL and a Wednesday net on YSF"></picture>
+          </div>
+        </div>
+        <div>
+          <h3>PTT in the browser</h3>
+          <p>Listen and talk from a phone or a computer, with no radio at hand.</p>
+          <div class="shot">
+            <picture class="for-dark"><img src="img/ptt-dark.webp" width="1240" height="668" loading="lazy" alt="Transmitting from a phone browser to ASL node 2000"></picture>
+            <picture class="for-light"><img src="img/ptt-light.webp" width="1240" height="668" loading="lazy" alt="Transmitting from a phone browser to ASL node 2000"></picture>
+          </div>
+        </div>
+        <div>
+          <h3>QSO log</h3>
+          <p>Log the station you are talking to straight from the dashboard. ADIF import and export.</p>
+          <div class="shot">
+            <picture class="for-dark"><img src="img/qso-dark.webp" width="1180" height="636" loading="lazy" alt="The QSO log, with contacts on BrandMeister, YSF, EchoLink, M17 and ASL"></picture>
+            <picture class="for-light"><img src="img/qso-light.webp" width="1180" height="636" loading="lazy" alt="The QSO log, with contacts on BrandMeister, YSF, EchoLink, M17 and ASL"></picture>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="calibration">
     <div class="wrap">
       <h2>One-click calibration, digital and analog</h2>
@@ -312,14 +352,6 @@ nav a { white-space: nowrap; }
           </div>
         </div>
       </div>
-      <dl class="points">
-        <div><dt>DMR statics</dt><dd>Make talkgroups static or dynamic from the dashboard on BrandMeister, TGIF and DMR+. BrandMeister needs your API key, TGIF an API token. Set an ESSID to run more than one hotspot.</dd></div>
-        <div><dt>BER and loss</dt><dd>The dashboard shows both for every call from your DMR radio, live and in Last heard.</dd></div>
-        <div><dt>SA818 programming</dt><dd>Frequency, CTCSS or DCS, squelch and filters are set on the web page and written to the module.</dd></div>
-        <div><dt>Listen and PTT in the browser</dt><dd>Monitor any mode from a computer or phone, and talk to the network from there.</dd></div>
-        <div><dt>Nets and logging</dt><dd>Schedules link a node or talkgroup for a net and drop it afterwards. Log QSOs from the tile, with ADIF import and export.</dd></div>
-        <div><dt>OLED and Nextion</dt><dd>SSD1306 and SH1106, or a Nextion with the G4KLX, ON7LDS or N5NZZ layouts. The Nextion can also plug into the MMDVM hat's own header.</dd></div>
-      </dl>
     </div>
   </section>
 
@@ -341,10 +373,11 @@ nav a { white-space: nowrap; }
       <h2>Hardware</h2>
       <dl class="spec">
         <div><dt>MMDVM hotspot</dt><dd>A Raspberry Pi with an MMDVM_HS hat, simplex or duplex. Set it to DMR, YSF, P25 or NXDN, whichever radio you use. D-Star radios do not work yet.<span data-since="1.8.0"> <span class="pill inline">Beta</span>YSF, P25 and NXDN.</span></dd></div>
-        <div><dt>SHARI</dt><dd>Analog FM boards for the Pi: USB, PiXX (Pi3U, Pi3V, Pi4U, Pi4V), PiHat and PiHat Neo.</dd></div>
+        <div><dt>SHARI</dt><dd>Analog FM boards for the Pi: USB, PiXX (Pi3U, Pi3V, Pi4U, Pi4V), PiHat and PiHat Neo. The SA818 module is programmed from the dashboard.</dd></div>
         <div><dt>Other SA818 boards</dt><dd>Analog FM, any with a CM108-type sound chip.</dd></div>
         <div><dt>Your own radio</dt><dd>Through a URI-type CM108 or CM119 interface.</dd></div>
         <div><dt>No radio</dt><dd>A network-only node that you use from the browser.</dd></div>
+        <div><dt>Displays</dt><dd>SSD1306 and SH1106 OLEDs, or a Nextion with the G4KLX, ON7LDS or N5NZZ layouts.</dd></div>
         <div><dt>Computer</dt><dd>Pi Zero 2 W or newer, or an amd64 PC, with a 64-bit OS. The original Pi Zero W works as a hotspot, without the vocoder or analog radio audio.</dd></div>
       </dl>
     </div>
