@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>nodespot: multi-mode hotspot</title>
-<meta name="description" content="A multi-mode hotspot: DMR, YSF, P25, NXDN, M17, AllStarLink and EchoLink from one dashboard. For a Raspberry Pi, with a DMR radio or an analog FM radio.">
+<meta name="description" content="Use almost any digital radio, or analog FM, to talk on DMR, YSF, P25, NXDN, M17, AllStarLink and EchoLink. One dashboard, on a Raspberry Pi.">
 <meta name="theme-color" content="#090d13">
 <meta property="og:type" content="website">
 <meta property="og:title" content="nodespot: multi-mode hotspot">
-<meta property="og:description" content="DMR, YSF, P25, NXDN, M17, AllStarLink and EchoLink from one dashboard. For a Raspberry Pi, with a DMR radio or an analog FM radio.">
+<meta property="og:description" content="Use almost any digital radio, or analog FM, to talk on DMR, YSF, P25, NXDN, M17, AllStarLink and EchoLink. One dashboard, on a Raspberry Pi.">
 <meta property="og:url" content="https://w1jar.github.io/">
 <meta property="og:image" content="https://w1jar.github.io/img/social.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -83,8 +83,10 @@ nav a:hover { color: var(--fg); }
 .either { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 860px; margin: 44px auto 0; text-align: left; }
 .either > div { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 18px 22px; }
 .either h2 { font-size: 1.2rem; line-height: 1.3; letter-spacing: 0; }
+.either h2 span { display: block; font-size: 1rem; font-weight: 600; }
 .either p { margin: 6px 0 0; color: var(--muted); }
 .both { margin: 16px 0 36px; text-align: center; color: var(--muted); }
+.soon { display: block; margin-top: 10px; }
 .note { margin-top: 18px; text-align: center; color: var(--muted); }
 
 section { padding-top: clamp(80px, 10vw, 136px); }
@@ -150,6 +152,7 @@ footer span { margin-right: auto; }
   #map .pill { top: 62px; left: 14px; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+nav a { white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -160,8 +163,8 @@ footer span { margin-right: auto; }
       nodespot
     </a>
     <nav aria-label="Sections">
+      <a href="#radios">Radios</a>
       <a href="#modes">Modes</a>
-      <a href="#dial">Dialing</a>
       <a href="#map">Map</a>
       <a href="#dual-slot">Dual Slot</a>
       <a href="#hardware">Hardware</a>
@@ -179,16 +182,16 @@ footer span { margin-right: auto; }
     <svg class="waves" viewBox="0 0 1500 760" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="750" cy="470" r="250"/><circle cx="750" cy="470" r="360"/><circle cx="750" cy="470" r="480"/><circle cx="750" cy="470" r="610"/><circle cx="750" cy="470" r="745"/></svg>
     <div class="wrap">
       <h1><span class="nb">Multi-mode</span> hotspot</h1>
-      <p class="lead">DMR, YSF, P25, NXDN, M17, AllStarLink and EchoLink from one dashboard on a Raspberry Pi. It is a complete system: there is nothing else to install alongside it.</p>
+      <p class="lead">Use almost any digital radio, or analog FM, to talk on DMR, YSF, P25, NXDN, M17, AllStarLink and EchoLink. One dashboard, on a Raspberry Pi.</p>
       <div class="actions">
         <a class="btn primary" href="#install">Install</a>
         <a class="btn" href="https://github.com/w1jar/nodespot/blob/main/docs/MANUAL.md">Manual</a>
       </div>
       <div class="either">
-        <div><h2>With a DMR radio</h2><p>A Raspberry Pi with an MMDVM hat, the usual Pi-Star or WPSD hotspot.</p></div>
-        <div><h2>With an analog FM radio</h2><p>A Raspberry Pi with a SHARI or a USB radio interface, the usual AllStarLink node.</p></div>
+        <div><h2>With a digital radio <span>(DMR, System Fusion, NXDN or P25)</span></h2><p>A Raspberry Pi with an MMDVM hat, the usual Pi-Star or WPSD hotspot.</p></div>
+        <div><h2>With an analog FM radio <span>(any handheld or mobile)</span></h2><p>A Raspberry Pi with a SHARI or a USB radio interface, the usual AllStarLink node.</p></div>
       </div>
-      <p class="both">Same dashboard, same modes.</p>
+      <p class="both">Same dashboard, same modes, and nothing else to install alongside it.<span class="soon" data-since="1.8.0"><span class="pill inline">Beta</span>System Fusion, NXDN and P25 radios are in 1.8, on the beta channel.</span></p>
       <div class="shot">
         <picture class="for-dark"><source media="(max-width: 680px)" srcset="img/dashboard-phone-dark.webp" width="780" height="1400"><img src="img/dashboard-dark.webp" width="2560" height="1440" alt="The nodespot Dashboard on a simplex MMDVM hotspot: a call on BrandMeister TG 93, with YSF and ASL linked in the background"></picture>
         <picture class="for-light"><source media="(max-width: 680px)" srcset="img/dashboard-phone-light.webp" width="780" height="1400"><img src="img/dashboard-light.webp" width="2560" height="1440" loading="lazy" alt="The nodespot Dashboard on a simplex MMDVM hotspot: a call on BrandMeister TG 93, with YSF and ASL linked in the background"></picture>
@@ -196,6 +199,25 @@ footer span { margin-right: auto; }
       <p class="note">On BrandMeister, with YSF and ASL still linked in the background (the green dots).</p>
     </div>
   </div>
+
+  <section id="radios">
+    <div class="wrap dial">
+      <div>
+        <h2>Work it from the radio in your hand</h2>
+        <p class="lead">Link a talkgroup, reflector or node without opening the web page. A System Fusion radio does it from its Wires-X menu, with your favorites at the top of the room list.</p>
+        <p class="muted">On all of them, 4000 unlinks. Where two voice formats differ, the Pi converts them with a software AMBE vocoder, so you don't need a DV stick. DMR, YSF and NXDN share one format and are not converted.</p>
+      </div>
+      <table>
+        <thead><tr><th scope="col">Your radio</th><th scope="col">In ASL, link node 1997</th><th scope="col">Switch to YSF</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">DMR</th><td>Group call <b>1997</b></td><td>Private call <b>9004</b></td></tr>
+          <tr><th scope="row">System Fusion</th><td>Wires-X room <b>01997</b></td><td>Wires-X room <b>09004</b></td></tr>
+          <tr><th scope="row">P25, NXDN</th><td>Group call <b>1997</b></td><td>From the dashboard</td></tr>
+          <tr><th scope="row">Analog FM</th><td>DTMF <b>*1997#</b></td><td>DTMF <b>*9004#</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
 
   <section id="modes">
     <div class="wrap">
@@ -214,35 +236,28 @@ footer span { margin-right: auto; }
     </div>
   </section>
 
-  <section id="dial">
-    <div class="wrap dial">
-      <div>
-        <h2>Work it from the HT</h2>
-        <p class="lead">Switch modes and link nodes or reflectors without opening the web page. A DMR radio dials with private and group calls. An analog radio sends the same numbers by DTMF.</p>
-        <p class="muted">From DMR to P25, M17, ASL and EchoLink, the Pi transcodes with a software AMBE vocoder, so you don't need a DV stick. YSF and NXDN use the same voice frames as DMR and are not transcoded.</p>
+  <section id="map">
+    <div class="wrap top">
+      <h2>Now Calling map</h2>
+      <p class="lead">A full-screen map for a tablet or a monitor in the shack. Each caller shows at their own town, with your pinned favorites along the bottom. The map is built in and loads no online tiles.</p>
+    </div>
+    <div class="wide">
+      <div class="shot">
+        <span class="pill" data-since="1.8.1">Beta</span>
+        <picture class="for-dark"><source media="(max-width: 680px)" srcset="img/map-phone-dark.webp" width="780" height="1200"><img src="img/map-dark.webp" width="2560" height="1600" loading="lazy" alt="The Now Calling map: a live call from Tampa, Florida in a red bubble, with earlier callers across North America"></picture>
+        <picture class="for-light"><source media="(max-width: 680px)" srcset="img/map-phone-light.webp" width="780" height="1200"><img src="img/map-light.webp" width="2560" height="1600" loading="lazy" alt="The Now Calling map: a live call from Tampa, Florida in a red bubble, with earlier callers across North America"></picture>
       </div>
-      <table>
-        <thead><tr><th scope="col">To</th><th scope="col">DMR</th><th scope="col">DTMF</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Tune TG 91</th><td>Group call <b>91</b></td><td><b>*91#</b></td></tr>
-          <tr><th scope="row">Switch to YSF</th><td>Private call <b>9004</b></td><td><b>*9004#</b></td></tr>
-          <tr><th scope="row">Link reflector 12345</th><td>Group call <b>12345</b></td><td><b>*12345#</b></td></tr>
-          <tr><th scope="row">Switch to ASL</th><td>Private call <b>9008</b></td><td><b>*9008#</b></td></tr>
-          <tr><th scope="row">Link node 1997</th><td>Group call <b>1997</b></td><td><b>*1997#</b></td></tr>
-          <tr><th scope="row">Talk on what is linked</th><td>Group call <b>7</b></td><td>Just key up</td></tr>
-          <tr><th scope="row">Unlink</th><td>Private call <b>4000</b></td><td><b>*4000#</b></td></tr>
-        </tbody>
-      </table>
+      <p class="note" data-since="1.8.1">The map is in 1.8, on the beta channel.</p>
     </div>
   </section>
 
-  <section id="radio">
+  <section id="calibration">
     <div class="wrap">
       <h2>One-click calibration, digital and analog</h2>
       <div class="calib">
         <div>
           <h3>Digital: RX offset</h3>
-          <p>Press Start and hold PTT for about 50 seconds. The tuner steps from -500 to +500 Hz, plots the BER and suggests the best offset. From then on, the dashboard shows BER and loss for every call from your HT.</p>
+          <p>Press Start and hold PTT for about 50 seconds. The tuner tries 21 offsets, plots the BER and suggests the best one. DMR, YSF, P25 and NXDN each keep their own offset.</p>
           <div class="shot">
         <picture class="for-dark"><img src="img/rxtune-dark.webp" width="1340" height="890" loading="lazy" alt="The receive tuner: BER plotted against offset, lowest at +300 Hz, which it suggests"></picture>
         <picture class="for-light"><img src="img/rxtune-light.webp" width="1340" height="890" loading="lazy" alt="The receive tuner: BER plotted against offset, lowest at +300 Hz, which it suggests"></picture>
@@ -268,21 +283,6 @@ footer span { margin-right: auto; }
     </div>
   </section>
 
-  <section id="map">
-    <div class="wrap top">
-      <h2>Now Calling map</h2>
-      <p class="lead">A full-screen map for a tablet or a monitor in the shack. Each caller shows at their own town, with your pinned favorites along the bottom. The map is built in and loads no online tiles.</p>
-    </div>
-    <div class="wide">
-      <div class="shot">
-        <span class="pill" data-since="1.8.1">Beta</span>
-        <picture class="for-dark"><source media="(max-width: 680px)" srcset="img/map-phone-dark.webp" width="780" height="1200"><img src="img/map-dark.webp" width="2560" height="1600" loading="lazy" alt="The Now Calling map: a live call from Tampa, Florida in a red bubble, with earlier callers across North America"></picture>
-        <picture class="for-light"><source media="(max-width: 680px)" srcset="img/map-phone-light.webp" width="780" height="1200"><img src="img/map-light.webp" width="2560" height="1600" loading="lazy" alt="The Now Calling map: a live call from Tampa, Florida in a red bubble, with earlier callers across North America"></picture>
-      </div>
-      <p class="note" data-since="1.8.1">The map is in 1.8, on the beta channel.</p>
-    </div>
-  </section>
-
   <section id="dual-slot">
     <div class="wrap">
       <div class="top">
@@ -300,7 +300,7 @@ footer span { margin-right: auto; }
     <div class="wrap">
       <h2>Hardware</h2>
       <dl class="spec">
-        <div><dt>MMDVM hotspot</dt><dd>A Raspberry Pi with an MMDVM_HS hat, simplex or duplex. For DMR radios.<span data-since="1.8.0"> <span class="pill inline">Beta</span>YSF, P25 and NXDN radios.</span><span data-from="1.8.0" hidden> Also for YSF, P25 and NXDN radios.</span></dd></div>
+        <div><dt>MMDVM hotspot</dt><dd>A Raspberry Pi with an MMDVM_HS hat, simplex or duplex. Set it to DMR, YSF, P25 or NXDN, whichever radio you use. D-Star radios do not work yet.<span data-since="1.8.0"> <span class="pill inline">Beta</span>YSF, P25 and NXDN.</span></dd></div>
         <div><dt>SHARI</dt><dd>Analog FM boards for the Pi: USB, PiXX (Pi3U, Pi3V, Pi4U, Pi4V), PiHat and PiHat Neo.</dd></div>
         <div><dt>Other SA818 boards</dt><dd>Analog FM, any with a CM108-type sound chip.</dd></div>
         <div><dt>Your own radio</dt><dd>Through a URI-type CM108 or CM119 interface.</dd></div>
