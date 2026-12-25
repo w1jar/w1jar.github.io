@@ -99,6 +99,7 @@ h2 + .spec { margin-top: 32px; }
 
 .dial { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 6vw, 80px); align-items: center; }
 .dial .lead { margin: 18px 0; }
+.dial .muted + .muted { margin-top: 14px; }
 table { width: 100%; border-collapse: collapse; background: var(--surface); border-radius: 8px; overflow: hidden; }
 th, td { text-align: left; padding: 13px 18px; font-weight: 400; }
 thead th { color: var(--muted); font-size: .95rem; background: var(--surface-2); }
@@ -203,12 +204,13 @@ nav a { white-space: nowrap; }
   <section id="radios">
     <div class="wrap dial">
       <div>
-        <h2>Work it from the radio in your hand</h2>
-        <p class="lead">Link a talkgroup, reflector or node without opening the web page. A System Fusion radio does it from its Wires-X menu, with your favorites at the top of the room list.</p>
-        <p class="muted">On all of them, 4000 unlinks. Where two voice formats differ, the Pi converts them with a software AMBE vocoder, so you don't need a DV stick. DMR, YSF and NXDN share one format and are not converted.</p>
+        <h2>How you link, radio by radio</h2>
+        <p class="lead">You dial the node, reflector or talkgroup number on the radio, and your hotspot links it. DMR, NXDN and P25 dial with a group call, FM with DTMF. System Fusion uses its Wires-X menu, with your favorites at the top of the room list.</p>
+        <p class="muted">The number goes to the mode you are in: to link an ASL node, switch to ASL first. On all radios, 4000 unlinks.</p>
+        <p class="muted">Where two voice formats differ, the Pi converts them with a software AMBE vocoder, so you don't need a DV stick. DMR, YSF and NXDN share one format and are not converted.</p>
       </div>
       <table>
-        <thead><tr><th scope="col">Your radio</th><th scope="col">In ASL, link node 1997</th><th scope="col">Switch to YSF</th></tr></thead>
+        <thead><tr><th scope="col">Your radio</th><th scope="col">Link ASL node 1997</th><th scope="col">Switch to YSF</th></tr></thead>
         <tbody>
           <tr><th scope="row">DMR</th><td>Group call <b>1997</b></td><td>Private call <b>9004</b></td></tr>
           <tr><th scope="row">System Fusion</th><td>Wires-X room <b>01997</b></td><td>Wires-X room <b>09004</b></td></tr>
