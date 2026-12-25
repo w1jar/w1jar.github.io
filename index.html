@@ -86,6 +86,7 @@ nav a:hover { color: var(--fg); }
 .either h2 span { display: block; font-size: 1rem; font-weight: 600; }
 .either p { margin: 6px 0 0; color: var(--muted); }
 .both { text-wrap: balance; margin: 16px 0 36px; text-align: center; color: var(--muted); }
+.both.next { margin-top: -26px; }
 .soon { display: block; margin-top: 10px; }
 .note { margin-top: 18px; text-align: center; color: var(--muted); }
 
@@ -204,7 +205,8 @@ nav a { white-space: nowrap; }
         <div><h2>With a digital radio <span>(DMR, System Fusion, NXDN or P25)</span></h2><p>A Raspberry Pi with an MMDVM hat, the usual Pi-Star or WPSD hotspot.</p></div>
         <div><h2>With an analog FM radio <span>(any handheld or mobile)</span></h2><p>A Raspberry Pi with a SHARI or a USB radio interface, the usual AllStarLink node.</p></div>
       </div>
-      <p class="both">Same dashboard, same modes, and nothing else to install alongside it. No radio? Listen and talk from the browser.<span class="soon" data-since="1.8.0"><span class="pill inline">Beta</span>System Fusion, NXDN and P25 radios are in 1.8, on the beta channel.</span></p>
+      <p class="both">No radio? Listen and talk from the browser.</p>
+      <p class="both next">Same dashboard, same modes, and nothing else to install alongside it.<span class="soon" data-since="1.8.0"><span class="pill inline">Beta</span>System Fusion, NXDN and P25 radios are in 1.8, on the beta channel.</span></p>
       <div class="shot">
         <picture class="for-dark"><source media="(max-width: 680px)" srcset="img/dashboard-phone-dark.webp" width="780" height="1400"><img src="img/dashboard-dark.webp" width="2560" height="1440" alt="The nodespot Dashboard on a simplex MMDVM hotspot: a call on BrandMeister TG 93, with YSF and ASL linked in the background"></picture>
         <picture class="for-light"><source media="(max-width: 680px)" srcset="img/dashboard-phone-light.webp" width="780" height="1400"><img src="img/dashboard-light.webp" width="2560" height="1440" loading="lazy" alt="The nodespot Dashboard on a simplex MMDVM hotspot: a call on BrandMeister TG 93, with YSF and ASL linked in the background"></picture>
