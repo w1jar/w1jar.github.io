@@ -105,8 +105,10 @@ tbody tr + tr > * { border-top: 1px solid var(--line); }
 td { color: var(--muted); }
 td b { color: var(--fg); font: 600 1em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: nowrap; }
 
-.tuner { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 6vw, 80px); align-items: center; }
-.tuner .lead { margin-top: 18px; }
+.calib { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px clamp(28px, 4vw, 48px); margin-top: 36px; }
+.calib > div { display: grid; grid-template-rows: subgrid; grid-row: span 3; gap: 0; align-items: start; }
+.calib h3 { font-size: 1.25rem; }
+.calib p { margin: 8px 0 24px; color: var(--muted); }
 .points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 48px; margin: 64px 0 0; }
 .points dd { margin-top: 4px; }
 
@@ -131,7 +133,7 @@ footer a:hover { color: var(--fg); }
 footer span { margin-right: auto; }
 
 @media (max-width: 900px) {
-  .top, .dial, .tuner { grid-template-columns: minmax(0, 1fr); }
+  .top, .dial { grid-template-columns: minmax(0, 1fr); }
   .points { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .steps { gap: 28px; }
 }
@@ -141,6 +143,7 @@ footer span { margin-right: auto; }
   #theme { margin-left: auto; }
   .points, .steps, .either { grid-template-columns: minmax(0, 1fr); }
   .either { gap: 12px; margin-top: 32px; }
+  .calib { grid-template-columns: minmax(0, 1fr); }
   .points { gap: 24px; margin-top: 44px; }
   .spec > div { grid-template-columns: minmax(0, 1fr); }
   th, td { padding: 11px 10px; font-size: 15px; }
@@ -235,19 +238,28 @@ footer span { margin-right: auto; }
 
   <section id="radio">
     <div class="wrap">
-      <div class="tuner">
+      <h2>One-click calibration, digital and analog</h2>
+      <div class="calib">
         <div>
-          <h2>Find the RX offset in one key-up</h2>
-          <p class="lead">Hold PTT for about 50 seconds. The tuner steps from -500 to +500 Hz, plots the BER at each offset and suggests the best one. After that, the tile shows BER and loss for every call from your HT.</p>
-        </div>
-        <div class="shot">
+          <h3>Digital: RX offset</h3>
+          <p>Press Start and hold PTT for about 50 seconds. The tuner steps from -500 to +500 Hz, plots the BER and suggests the best offset. From then on, the dashboard shows BER and loss for every call from your HT.</p>
+          <div class="shot">
         <picture class="for-dark"><img src="img/rxtune-dark.webp" width="1340" height="890" loading="lazy" alt="The receive tuner: BER plotted against offset, lowest at +300 Hz, which it suggests"></picture>
         <picture class="for-light"><img src="img/rxtune-light.webp" width="1340" height="890" loading="lazy" alt="The receive tuner: BER plotted against offset, lowest at +300 Hz, which it suggests"></picture>
+          </div>
+        </div>
+        <div>
+          <h3>Analog: receive level</h3>
+          <p>Press Auto-set and talk. It sets the sound chip's level from your own voice, and turns the mic boost off if you are still too loud. From then on, the audio page tells you how each transmission went out.</p>
+          <div class="shot">
+        <picture class="for-dark"><img src="img/autoset-dark.webp" width="1408" height="988" loading="lazy" alt="Auto-set on an analog radio: receive level set to +6.0 dB, and the last transmission sounds good"></picture>
+        <picture class="for-light"><img src="img/autoset-light.webp" width="1408" height="988" loading="lazy" alt="Auto-set on an analog radio: receive level set to +6.0 dB, and the last transmission sounds good"></picture>
+          </div>
         </div>
       </div>
       <dl class="points">
         <div><dt>BrandMeister statics</dt><dd>With your API key, change static talkgroups from the dashboard. Set an ESSID to run more than one hotspot.</dd></div>
-        <div><dt>Audio levels</dt><dd>Auto-set finds the receive level of your analog radio while you talk. Loud and quiet stations are evened out before they reach the radio.</dd></div>
+        <div><dt>Call leveling</dt><dd>Loud and quiet stations are evened out before they reach your radio. A guided test sets how loud, by ear.</dd></div>
         <div><dt>SA818 programming</dt><dd>Frequency, CTCSS or DCS, squelch and filters are set on the web page and written to the module.</dd></div>
         <div><dt>Listen and PTT in the browser</dt><dd>Monitor any mode from a computer or phone, and talk to the network from there.</dd></div>
         <div><dt>Nets and logging</dt><dd>Schedules link a node or talkgroup for a net and drop it afterwards. Log QSOs from the tile, with ADIF import and export.</dd></div>
