@@ -125,7 +125,6 @@ td b { color: var(--fg); font: 600 1em ui-monospace, SFMono-Regular, Menlo, Cons
 .lv.out b { background: var(--accent); }
 .lv > span { width: 2.4em; text-align: right; color: var(--fg); }
 
-.wide { width: min(1440px, 100% - 40px); margin-inline: auto; }
 .pill { background: var(--beta-bg); color: var(--beta-fg); font-weight: 700; font-size: .875rem; line-height: 1; padding: 6px 12px; border-radius: 999px; }
 .shot .pill { position: absolute; top: clamp(8px, 1.5vw, 22px); left: 50%; transform: translateX(-50%); z-index: 1; box-shadow: 0 2px 10px #0006; }
 .pill.inline { display: inline-block; font-size: .8rem; padding: 4px 9px; margin-right: 6px; }
@@ -282,7 +281,7 @@ nav a { white-space: nowrap; }
       <h2>Now Calling map</h2>
       <p class="lead">A full-screen map for a tablet or a monitor in the shack. Each caller shows at their own town, with your pinned favorites along the bottom. The map is built in and loads no online tiles.</p>
     </div>
-    <div class="wide">
+    <div class="wrap">
       <div class="shot">
         <span class="pill" data-since="1.8.1">Beta</span>
         <picture class="for-dark"><source media="(max-width: 680px)" srcset="img/map-phone-dark.webp" width="780" height="1200"><img src="img/map-dark.webp" width="2560" height="1600" loading="lazy" alt="The Now Calling map: a live call from Tampa, Florida in a red bubble, with earlier callers across North America"></picture>
