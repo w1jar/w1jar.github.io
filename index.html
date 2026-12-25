@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090d13">
 <title>W1JAR: amateur radio software</title>
-<meta name="description" content="Amateur radio software by W1JAR: nodespot, a multi-mode hotspot for the Raspberry Pi or a PC, and ASLCP.">
+<meta name="description" content="Free, open source amateur radio software by W1JAR: nodespot, a multi-mode hotspot for the Raspberry Pi or a PC, and ASLCP.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="W1JAR: amateur radio software">
 <meta property="og:description" content="Multi-mode hotspot for DMR, System Fusion, NXDN, P25 and analog FM radios. DMR, YSF, P25, NXDN, M17, AllStarLink and EchoLink on one dashboard.">
@@ -45,7 +45,7 @@ a { color: var(--accent); }
 .top div { margin-right: auto; }
 h1 { font-size: clamp(1.7rem, 4vw, 2.2rem); line-height: 1.15; letter-spacing: -.02em; }
 .muted { color: var(--muted); }
-#theme { width: 44px; height: 44px; display: grid; place-items: center; padding: 0; cursor: pointer;
+#theme { flex: none; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; cursor: pointer;
   color: var(--fg); background: transparent; border: 1px solid var(--line); border-radius: 6px; }
 #theme:hover { background: var(--surface-2); }
 #theme .sun, .light #theme .moon { display: none; }
@@ -76,7 +76,7 @@ h1 { font-size: clamp(1.7rem, 4vw, 2.2rem); line-height: 1.15; letter-spacing: -
   <header class="top">
     <div>
       <h1>W1JAR</h1>
-      <p class="muted">Amateur radio software</p>
+      <p class="muted">Free, open source software for amateur radio</p>
     </div>
     <button type="button" id="theme" aria-label="Switch to the light theme">
       <svg class="moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
