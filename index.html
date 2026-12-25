@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>nodespot: multi-mode hotspot</title>
-<meta name="description" content="Use almost any digital radio, or analog FM, to talk on DMR, YSF, P25, NXDN, M17, AllStarLink and EchoLink. One dashboard, on a Raspberry Pi.">
+<meta name="description" content="Use almost any digital radio, or analog FM, to talk on DMR, YSF, P25, NXDN, M17, AllStarLink and EchoLink. One dashboard, on a Raspberry Pi or a PC.">
 <meta name="theme-color" content="#090d13">
 <meta property="og:type" content="website">
 <meta property="og:title" content="nodespot: multi-mode hotspot">
-<meta property="og:description" content="Use almost any digital radio, or analog FM, to talk on DMR, YSF, P25, NXDN, M17, AllStarLink and EchoLink. One dashboard, on a Raspberry Pi.">
+<meta property="og:description" content="Use almost any digital radio, or analog FM, to talk on DMR, YSF, P25, NXDN, M17, AllStarLink and EchoLink. One dashboard, on a Raspberry Pi or a PC.">
 <meta property="og:url" content="https://w1jar.github.io/">
 <meta property="og:image" content="https://w1jar.github.io/img/social.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -198,14 +198,14 @@ nav a { white-space: nowrap; }
     <svg class="waves" viewBox="0 0 1500 760" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="750" cy="470" r="250"/><circle cx="750" cy="470" r="360"/><circle cx="750" cy="470" r="480"/><circle cx="750" cy="470" r="610"/><circle cx="750" cy="470" r="745"/></svg>
     <div class="wrap">
       <h1><span class="nb">Multi-mode</span> hotspot</h1>
-      <p class="lead">Use almost any digital radio, or analog FM, to talk on DMR, YSF, P25, NXDN, M17, AllStarLink and EchoLink. One dashboard, on a Raspberry Pi.</p>
+      <p class="lead">Use almost any digital radio, or analog FM, to talk on DMR, YSF, P25, NXDN, M17, AllStarLink and EchoLink. One dashboard, on a Raspberry Pi or a PC.</p>
       <div class="actions">
         <a class="btn primary" href="#install">Install</a>
         <a class="btn" href="https://github.com/w1jar/nodespot/blob/main/docs/MANUAL.md">Manual</a>
       </div>
       <div class="either">
         <div><h2>With a digital radio <span>(DMR, System Fusion, NXDN or P25)</span></h2><p>A Raspberry Pi with an MMDVM hat, the usual Pi-Star or WPSD hotspot.</p></div>
-        <div><h2>With an analog FM radio <span>(any handheld or mobile)</span></h2><p>A Raspberry Pi with a SHARI or a USB radio interface, the usual AllStarLink node.</p></div>
+        <div><h2>With an analog FM radio <span>(any handheld or mobile)</span></h2><p>A Raspberry Pi or a PC with a SHARI or a USB radio interface, the usual AllStarLink node.</p></div>
       </div>
       <p class="both none"><b>No radio?</b> <span>Listen and talk from the browser.</span></p>
       <p class="both next">Same dashboard, same modes</p>
@@ -265,7 +265,7 @@ nav a { white-space: nowrap; }
         <h2>How you link, radio by radio</h2>
         <p class="lead">You dial the node, reflector or talkgroup number on the radio, and your hotspot links it. DMR dials with a group call, FM with DTMF. System Fusion uses its Wires-X menu, with your favorites at the top of the room list.</p>
         <p class="muted">The number goes to the mode you are in: to link an ASL node, switch to ASL first. On all radios, 4000 unlinks.</p>
-        <p class="muted">Where two voice formats differ, the Pi converts them with a software AMBE vocoder, so you don't need a DV stick. You install it once, from the dashboard. DMR, YSF and NXDN share one format and are not converted.</p>
+        <p class="muted">Where two voice formats differ, nodespot converts them with a software AMBE vocoder, so you don't need a DV stick. You install it once, from the dashboard. DMR, YSF and NXDN share one format and are not converted.</p>
       </div>
       <table>
         <thead><tr><th scope="col">Your radio</th><th scope="col">Link ASL node 1997</th><th scope="col">Switch to YSF</th></tr></thead>
@@ -377,12 +377,13 @@ nav a { white-space: nowrap; }
       <h2>Hardware</h2>
       <dl class="spec">
         <div><dt>MMDVM hotspot</dt><dd>A Raspberry Pi with an MMDVM_HS hat, simplex or duplex. Set it to DMR, YSF, P25 or NXDN, whichever radio you use. D-Star radios do not work yet.<span data-since="1.8.0"> <span class="pill inline">Beta</span>YSF, P25 and NXDN.</span></dd></div>
-        <div><dt>SHARI</dt><dd>Analog FM boards for the Pi: USB, PiXX (Pi3U, Pi3V, Pi4U, Pi4V), PiHat and PiHat Neo. The SA818 module is programmed from the dashboard.</dd></div>
+        <div><dt>SHARI</dt><dd>Analog FM. The SHARI USB works on a Pi or a PC; the PiXX (Pi3U, Pi3V, Pi4U, Pi4V), PiHat and PiHat Neo go on a Pi. The SA818 module is programmed from the dashboard.</dd></div>
         <div><dt>Other SA818 boards</dt><dd>Analog FM, any with a CM108-type sound chip.</dd></div>
         <div><dt>Your own radio</dt><dd>Through a URI-type CM108 or CM119 interface.</dd></div>
         <div><dt>No radio</dt><dd>A network-only node that you use from the browser.</dd></div>
         <div><dt>Displays</dt><dd>SSD1306 and SH1106 OLEDs, or a Nextion with the G4KLX, ON7LDS or N5NZZ layouts.</dd></div>
-        <div><dt>Computer</dt><dd>Pi Zero 2 W or newer, or an amd64 PC, with a 64-bit OS. The original Pi Zero W works as a hotspot, without the vocoder or analog radio audio.</dd></div>
+        <div><dt>Raspberry Pi</dt><dd>Zero 2 W or newer, with a 64-bit OS. The original Zero W works as a hotspot, without the vocoder or analog radio audio.</dd></div>
+        <div><dt>PC</dt><dd>64-bit (amd64) with Debian 12 or 13, for a USB radio interface or no radio. The hats need a Pi.</dd></div>
       </dl>
     </div>
   </section>
@@ -391,7 +392,7 @@ nav a { white-space: nowrap; }
     <div class="wrap">
       <h2>Install</h2>
       <ol class="steps">
-        <li><h3>Flash Raspberry Pi OS Lite</h3><p>64-bit, with SSH on. Plain Debian 12 or 13 works too.</p></li>
+        <li><h3>Flash Raspberry Pi OS Lite</h3><p>64-bit, with SSH on. On a PC, install Debian 12 or 13.</p></li>
         <li><h3>Run the installer</h3><p>One command over SSH. It adds the signed apt repository and installs the package.</p></li>
         <li><h3>Open the setup link</h3><p>Enter your callsign and DMR ID, pick the radio, then add your modes.</p></li>
       </ol>
