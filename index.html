@@ -73,6 +73,9 @@ nav a:hover { color: var(--fg); }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
 .hero { position: relative; overflow-x: clip; padding: clamp(48px, 7vw, 88px) 0 0; text-align: center; }
+.name { display: flex; align-items: center; justify-content: center; gap: .16em; font-size: 1.3em; }
+.name svg { width: .95em; height: .95em; color: var(--accent); }
+.what { display: block; margin-top: .3em; font-size: .62em; letter-spacing: -.025em; color: var(--accent); }
 .hero .lead { margin: 20px auto 30px; }
 .hero .actions { justify-content: center; }
 .waves { position: absolute; left: 50%; top: 0; width: 1500px; transform: translateX(-50%); z-index: -1; color: var(--accent); opacity: .13; pointer-events: none; }
@@ -197,14 +200,14 @@ nav a { white-space: nowrap; }
   <div class="hero">
     <svg class="waves" viewBox="0 0 1500 760" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="750" cy="470" r="250"/><circle cx="750" cy="470" r="360"/><circle cx="750" cy="470" r="480"/><circle cx="750" cy="470" r="610"/><circle cx="750" cy="470" r="745"/></svg>
     <div class="wrap">
-      <h1><span class="nb">Multi-mode</span> hotspot</h1>
+      <h1><span class="name"><svg viewBox="8 4 48 54" aria-hidden="true"><mask id="led"><path fill="#fff" d="M8 4h48v54H8z"/><circle cx="43" cy="46.5" r="2.8"/></mask><rect x="12" y="38" width="40" height="17" rx="5" fill="currentColor" mask="url(#led)"/><g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M32 38V22" stroke-width="5.5"/><path d="M18.14 27A16 16 0 0 1 18.89 9.82M45.11 9.82A16 16 0 0 1 45.86 27" stroke-width="6"/></g></svg>nodespot</span> <span class="what"><span class="nb">Multi-mode</span> hotspot</span></h1>
       <p class="lead">Use almost any digital radio, or analog FM, to talk on DMR, YSF, P25, NXDN, M17, AllStarLink and EchoLink. One dashboard, on a Raspberry Pi or a PC.</p>
       <div class="actions">
         <a class="btn primary" href="#install">Install</a>
         <a class="btn" href="https://github.com/w1jar/nodespot/blob/main/docs/MANUAL.md">Manual</a>
       </div>
       <div class="either">
-        <div><h2>With a digital radio <span>(DMR, System Fusion, NXDN or P25)</span></h2><p>A Raspberry Pi with an MMDVM hat, the usual Pi-Star or WPSD hotspot.</p></div>
+        <div><h2>With a digital radio <span>(DMR, System Fusion, NXDN or P25)</span></h2><p>A Raspberry Pi with an MMDVM hat, the usual <span class="nb">Pi-Star</span> or WPSD hotspot.</p></div>
         <div><h2>With an analog FM radio <span>(any handheld or mobile)</span></h2><p>A Raspberry Pi or a PC with a SHARI or a USB radio interface, the usual AllStarLink node.</p></div>
       </div>
       <p class="both none"><b>No radio?</b> <span>Listen and talk from the browser.</span></p>
@@ -390,7 +393,7 @@ nav a { white-space: nowrap; }
 
   <div class="start" id="install">
     <div class="wrap">
-      <h2>Install</h2>
+      <h2>Install nodespot</h2>
       <ol class="steps">
         <li><h3>Flash Raspberry Pi OS Lite</h3><p>64-bit, with SSH on. On a PC, install Debian 12 or 13.</p></li>
         <li><h3>Run the installer</h3><p>One command over SSH. It adds the signed apt repository and installs the package.</p></li>
