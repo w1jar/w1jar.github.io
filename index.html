@@ -146,6 +146,14 @@ td b { color: var(--fg); font: 600 1em ui-monospace, SFMono-Regular, Menlo, Cons
 .steps li { counter-increment: s; }
 .steps li::before { content: counter(s); display: grid; place-items: center; width: 38px; height: 38px; margin-bottom: 14px; border-radius: 50%; background: var(--accent); color: var(--accent-fg); font-weight: 700; }
 .steps p { color: var(--muted); margin-top: 6px; }
+.cmd { display: flex; align-items: stretch; gap: 12px; }
+.cmd code { flex: 1; min-width: 0; padding: 12px 16px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); font: 1rem/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; }
+.cmd .copy { flex: none; justify-content: center; min-width: 104px; background: none; font-family: inherit; font-size: 1rem; cursor: pointer; }
+.beta-cmd { margin-top: 26px; }
+.beta-cmd p { margin-bottom: 10px; color: var(--muted); }
+.start .actions { margin-top: 32px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 560px) { .cmd { flex-direction: column; } }
 .start .muted { margin-top: 20px; }
 
 footer { padding: 36px 0 48px; color: var(--muted); font-size: .95rem; }
@@ -400,11 +408,17 @@ nav a { white-space: nowrap; }
       <h2>Install nodespot</h2>
       <ol class="steps">
         <li><h3>Flash Raspberry Pi OS Lite</h3><p>64-bit, with SSH on. On a PC, install Debian 12 or 13.</p></li>
-        <li><h3>Run the installer</h3><p>One command over SSH. It adds the signed apt repository and installs the package.</p></li>
+        <li><h3>Run the installer</h3><p>Paste the command below over SSH. It adds the signed apt repository and installs the package.</p></li>
         <li><h3>Open the setup link</h3><p>Enter your callsign and DMR ID, pick the radio, then add your modes.</p></li>
       </ol>
+      <div class="cmd"><code tabindex="0">curl -fsSL https://w1jar.github.io/nodespot/install.sh | sudo sh</code><button class="btn copy" type="button" hidden>Copy</button></div>
+      <div class="beta-cmd" data-since="1.8.0">
+        <p><span class="pill inline">Beta</span>For System Fusion, NXDN and P25 radios and the map, install 1.8 from the beta channel:</p>
+        <div class="cmd"><code tabindex="0">curl -fsSL https://w1jar.github.io/nodespot/install.sh | sudo NODESPOT_CHANNEL=beta sh</code><button class="btn copy" type="button" hidden>Copy</button></div>
+      </div>
+      <p class="sr" id="copied" role="status"></p>
       <div class="actions">
-        <a class="btn primary" href="/nodespot/">Get the install command</a>
+        <a class="btn" href="/nodespot/">More install options</a>
         <a class="btn" href="https://github.com/w1jar/nodespot/blob/main/docs/MANUAL.md">Manual</a>
       </div>
       <p class="muted">Open source, GPL-3.0.<span id="release" hidden> Stable: <a href="https://github.com/w1jar/nodespot/releases/latest"></a>.</span><span id="beta" hidden> Beta: <a href="https://github.com/w1jar/nodespot/releases"></a>.</span></p>
@@ -436,6 +450,21 @@ nav a { white-space: nowrap; }
     label();
   });
   label();
+
+  // The copy buttons of the install commands. Without clipboard access the command is selected instead.
+  for (const b of document.querySelectorAll('.copy')) {
+    b.hidden = false;
+    b.addEventListener('click', async () => {
+      const code = b.previousElementSibling;
+      let done = 'Copied';
+      try { await navigator.clipboard.writeText(code.textContent); } catch (e) {
+        getSelection().selectAllChildren(code);
+        done = 'Selected';
+      }
+      b.textContent = document.getElementById('copied').textContent = done;
+      setTimeout(() => { b.textContent = 'Copy'; document.getElementById('copied').textContent = ''; }, 2000);
+    });
+  }
 
   // nodespot's release workflow publishes the newest stable version. It names the release here, and takes the
   // Beta marks (data-since="X.Y.Z") away by itself once that version is stable.
